@@ -1,0 +1,62 @@
+export const WEAPONS = {
+  holy_aura: {
+    id: 'holy_aura',
+    name: 'Святая аура',
+    icon: '☀️',
+    type: 'aura',
+    color: 0x60a5fa,
+    maxLevel: 5,
+    evolvesWith: 'heart_stone',
+    evolvedName: 'Солнечная сверхновая',
+    evolvedIcon: '🌟',
+    evolvedColor: 0xfacc15,
+    description: 'Пульсирующее поле, ранит и отталкивает врагов вокруг.',
+    base: { damage: 12, cooldown: 0.75, radius: 3.6, knockback: 2.2 },
+    perLevel: { damage: 5, radius: 0.45, cooldown: -0.05 }
+  },
+  firebolt: {
+    id: 'firebolt',
+    name: 'Огненная стрела',
+    icon: '🔥',
+    type: 'projectile',
+    color: 0xf97316,
+    maxLevel: 5,
+    evolvesWith: 'spell_tome',
+    evolvedName: 'Метель Ада',
+    evolvedIcon: '☄️',
+    evolvedColor: 0xff2244,
+    description: 'Летит в ближайшего врага и взрывается.',
+    base: { damage: 24, cooldown: 1.25, speed: 15, count: 1, explosionRadius: 1.8 },
+    perLevel: { damage: 8, countEveryTwo: true, explosionRadius: 0.25, cooldown: -0.08 }
+  },
+  orbit_blades: {
+    id: 'orbit_blades',
+    name: 'Призрачные клинки',
+    icon: '🌀',
+    type: 'orbit',
+    color: 0xc084fc,
+    maxLevel: 5,
+    evolvesWith: 'swift_boots',
+    evolvedName: 'Косы Жнеца',
+    evolvedIcon: '⚔️',
+    evolvedColor: 0xf43f5e,
+    description: 'Клинки вращаются вокруг героя и рубят толпы.',
+    base: { damage: 16, count: 2, radius: 3.1, rotSpeed: 3.2 },
+    perLevel: { damage: 6, count: 1, rotSpeed: 0.35 }
+  },
+  lightning_arc: {
+    id: 'lightning_arc',
+    name: 'Цепная молния',
+    icon: '⚡',
+    type: 'strike',
+    color: 0x38bdf8,
+    maxLevel: 5,
+    evolvesWith: 'crown_ring',
+    evolvedName: 'Гнев Бури',
+    evolvedIcon: '🌩️',
+    evolvedColor: 0xfde047,
+    description: 'Бьёт молнией с неба по случайным врагам рядом.',
+    base: { damage: 32, cooldown: 1.8, count: 2, aoe: 1.6 },
+    perLevel: { damage: 12, count: 1, cooldown: -0.1 }
+  }
+};

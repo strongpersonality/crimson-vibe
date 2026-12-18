@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Crimson Survivor 3D</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-container"></div>
+  <div id="touch-zone"></div>
+  <div id="joystick-ui" class="hidden">
+    <div id="joystick-knob"></div>
+  </div>
+  <div id="damage-layer"></div>
+
+  <div id="hud" class="hidden">
+    <div class="xp-bar-wrap">
+      <div id="xp-bar-fill"></div>
+      <span id="level-label">LVL 1</span>
+    </div>
+    <div class="top-stats">
+      <div class="stat-pill">⏱ <span id="timer-label">00:00</span></div>
+      <div class="stat-pill">💀 <span id="kills-label">0</span></div>
+      <div class="stat-pill">🪙 <span id="gold-label">0</span></div>
+    </div>
+    <div class="hp-bar-wrap">
+      <div id="hp-bar-fill"></div>
+      <span id="hp-label">100 / 100</span>
+    </div>
+    <div id="inventory-bar">
+      <div id="weapons-slots" class="slot-row"></div>
+      <div id="passives-slots" class="slot-row"></div>
+    </div>
+  </div>
+
+  <div id="menu-screen" class="overlay-screen">
+    <div class="menu-box">
+      <h1>CRIMSON SURVIVOR</h1>
+      <p class="subtitle">Карта: Проклятый Двор Собора</p>
+      <div id="character-cards" class="cards-grid"></div>
+      <button id="start-btn" class="primary-btn">В БОЙ</button>
+    </div>
+  </div>
+
+  <div id="levelup-modal" class="overlay-screen hidden">
+    <div class="modal-box">
+      <h2>НОВЫЙ УРОВЕНЬ!</h2>
+      <p class="subtitle">Выбери улучшение</p>
+      <div id="upgrade-options" class="upgrade-list"></div>
+    </div>
+  </div>
+
+  <div id="chest-modal" class="overlay-screen hidden">
+    <div class="modal-box chest-box">
+      <div class="chest-header" id="chest-title">СУНДУК СОКРОВИЩ!</div>
+      <div class="chest-visual" id="chest-visual">🧰</div>
+      <div id="chest-roulette" class="chest-roulette">Крутим...</div>
+      <div id="chest-rewards" class="chest-rewards hidden"></div>
+      <button id="chest-action-btn" class="primary-btn">ОТКРЫТЬ</button>
+    </div>
+  </div>
+
+  <div id="gameover-modal" class="overlay-screen hidden">
+    <div class="modal-box">
+      <h2 id="gameover-title">ВЫ ПАЛИ В БОЮ</h2>
+      <p id="gameover-stats" class="subtitle"></p>
+      <button id="restart-btn" class="primary-btn">В МЕНЮ</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/game/Game.js"></script>
+</body>
+</html>
